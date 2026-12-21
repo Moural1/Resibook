@@ -122,7 +122,7 @@ export function ContinueNoResibook({ relacionados }: { relacionados: NonNullable
                 href={`/prescricao?q=${encodeURIComponent(termo)}`}
                 className="rounded-full border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-cyan-700/40 hover:bg-cyan-50 hover:text-cyan-900"
               >
-                {termo.charAt(0) + termo.slice(1).toLocaleLowerCase("pt-BR")}
+                {termo}
               </Link>
             ))}
           </div>
