@@ -155,3 +155,22 @@ test("plantão de porta: passo a passo, caso resolvido e ligações válidas", a
     for (const trecho of trechos) assert.ok(texto.includes(trecho), `${id} sem "${trecho}"`);
   }
 });
+
+test("plantão de porta: prescrições revisadas não regridem", async () => {
+  const { PLANTAO_CASOS } = await import("../src/lib/fluxos/plantao-casos.ts");
+  const rx = (id) => PLANTAO_CASOS[id].caso.prescricao;
+  // Neutropenia febril: sem dipirona (agranulocitose).
+  assert.ok(!/1\) Dipirona|2\) Dipirona/.test(rx("febre-adulto")), "neutropenia febril não pode prescrever dipirona");
+  assert.match(rx("febre-adulto"), /Paracetamol/);
+  // Choque: sem dipirona EV na hipotensão.
+  assert.ok(!/Dipirona 1 g\/2 mL/.test(rx("hipotensao-choque")), "choque séptico não deve usar dipirona EV");
+  // Dengue grupo A: dose do manual do MS (1 comprimido de 500 mg até de 6/6 h).
+  assert.match(rx("dor-no-corpo-febre-aguda"), /Tomar 1 comprimido até de 6\/6 horas/);
+  // Plano B do MS: ondansetrona 8 mg no adulto.
+  assert.match(rx("intoxicacao-alimentar"), /Ondansetrona 8 mg/);
+  // Tricíclico: alvo de pH e carvão só com via aérea protegida.
+  assert.match(rx("intoxicacao-exogena-porta"), /pH 7,45 a 7,55/);
+  assert.match(rx("intoxicacao-exogena-porta"), /via aérea protegida/);
+  // Sulfonilureia: octreotida para hipoglicemia recorrente.
+  assert.match(rx("rebaixamento-consciencia"), /Octreotida/);
+});
