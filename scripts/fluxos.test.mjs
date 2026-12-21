@@ -3,12 +3,12 @@ import test from "node:test";
 
 const { AREAS_FLUXOS, totaisFluxos, encontrarTema, vizinhos, textoDoTema } = await import("../src/lib/fluxos/index.ts");
 
-test("fluxogramas: 5 áreas, 67 temas e 153 regras (relâmpago + raio-X)", () => {
+test("fluxogramas: 6 áreas, 89 temas e 166 regras (relâmpago + raio-X)", () => {
   const totais = totaisFluxos();
-  assert.equal(totais.areas, 5);
-  assert.equal(totais.temas, 67);
-  assert.equal(totais.regras, 153);
-  assert.equal(totais.algoritmos, 49);
+  assert.equal(totais.areas, 6);
+  assert.equal(totais.temas, 89);
+  assert.equal(totais.regras, 166);
+  assert.equal(totais.algoritmos, 70);
 });
 
 test("fluxogramas: ids únicos e todo tema tem conteúdo", () => {
@@ -125,5 +125,33 @@ test("fluxogramas: protocolos citam a fonte e mantêm as doses-chave", () => {
     assert.ok(achado.tema.fonte?.url?.startsWith("https://"), `${chave} sem fonte`);
     const texto = textoDoTema(achado.tema);
     for (const trecho of trechos) assert.ok(texto.includes(trecho), `${chave} sem "${trecho}"`);
+  }
+});
+
+test("plantão de porta: passo a passo, caso resolvido e ligações válidas", async () => {
+  const { clinicalCalculators } = await import("../src/lib/clinical-calculators.ts");
+  const calculadoras = new Set(clinicalCalculators.map((calculadora) => calculadora.id));
+  const plantao = AREAS_FLUXOS.find((area) => area.id === "plantao");
+  assert.ok(plantao, "área plantao ausente");
+  assert.equal(plantao.temas.length, 22);
+  for (const tema of plantao.temas) {
+    assert.ok((tema.passoAPasso?.length ?? 0) >= 5, `${tema.id}: passo a passo curto`);
+    assert.ok(tema.caso?.historia && tema.caso.raciocinio.length >= 2, `${tema.id}: caso incompleto`);
+    assert.ok(tema.caso.prescricao || tema.caso.registro, `${tema.id}: caso sem prescrição nem registro`);
+    for (const ref of tema.relacionados?.fluxos ?? []) assert.ok(encontrarTema(ref.area, ref.tema), `${tema.id}: fluxo ${ref.area}/${ref.tema} não existe`);
+    for (const calc of tema.calculadoras ?? []) assert.ok(calculadoras.has(calc.id), `${tema.id}: calculadora ${calc.id} não existe`);
+  }
+  const doses = {
+    "hipotensao-choque": ["64 mcg/mL", "30 mL/kg"],
+    "convulsao-estado-de-mal": ["1.400 mg", "até 50 mg/min"],
+    "gestante-critica": ["1 g/h", "gluconato de cálcio"],
+    "deficit-focal": ["0,9 mg/kg", "4,5 h"],
+    "receita-e-atestado": ["autorização expressa"],
+    "comunicar-obito": ["IML", "SVO"],
+  };
+  for (const [id, trechos] of Object.entries(doses)) {
+    const { tema } = encontrarTema("plantao", id);
+    const texto = textoDoTema(tema) + " " + (tema.caso.prescricao ?? "") + " " + (tema.caso.registro ?? "");
+    for (const trecho of trechos) assert.ok(texto.includes(trecho), `${id} sem "${trecho}"`);
   }
 });

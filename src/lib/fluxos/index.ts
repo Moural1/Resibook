@@ -2,12 +2,13 @@ import { CIRURGIA } from "./cirurgia.ts";
 import { CLINICA } from "./clinica.ts";
 import { GO } from "./go.ts";
 import { PEDIATRIA } from "./pediatria.ts";
+import { PLANTAO } from "./plantao.ts";
 import { PREVENTIVA } from "./preventiva.ts";
 import type { AreaFluxos, NoFluxo, Tema } from "./tipos.ts";
 
 export * from "./tipos.ts";
 
-export const AREAS_FLUXOS: AreaFluxos[] = [CIRURGIA, CLINICA, GO, PEDIATRIA, PREVENTIVA];
+export const AREAS_FLUXOS: AreaFluxos[] = [PLANTAO, CIRURGIA, CLINICA, GO, PEDIATRIA, PREVENTIVA];
 
 export function encontrarArea(areaId: string) {
   return AREAS_FLUXOS.find((area) => area.id === areaId) ?? null;
@@ -65,5 +66,7 @@ export function textoDoTema(tema: Tema) {
     ...(tema.linhasDoTempo ?? []).flatMap((linha) => [linha.titulo, ...linha.marcos.flatMap((m) => [m.quando, m.texto])]),
     ...(tema.oQueCai ?? []),
     ...(tema.pegadinhas ?? []),
+    ...(tema.passoAPasso ?? []).flatMap((etapa) => [etapa.etapa, etapa.texto]),
+    ...(tema.caso ? [tema.caso.titulo, tema.caso.historia, ...tema.caso.raciocinio] : []),
   ].join(" ");
 }

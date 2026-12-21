@@ -47,6 +47,30 @@ export type Tema = {
   fonte?: { titulo: string; url: string; nota?: string };
   /* Calculadoras do tema (ids de src/lib/clinical-calculators.ts). */
   calculadoras?: { id: string; nome: string; descricao: string }[];
+  /* Plantão: atendimento em etapas, da chegada ao registro. */
+  passoAPasso?: EtapaAtendimento[];
+  /* Plantão: caso resolvido, com prescrição e evolução de exemplo. */
+  caso?: CasoExemplo;
+  /* O que já existe no app sobre o tema: fluxogramas, banco de prescrições
+     e busca no acervo pessoal (Meu Resibook) de cada usuário. */
+  relacionados?: {
+    fluxos?: { area: string; tema: string }[];
+    prescricoes?: string[];
+    acervo?: string[];
+  };
+};
+
+export type EtapaAtendimento = { etapa: string; texto: string };
+
+export type CasoExemplo = {
+  titulo: string;
+  historia: string;
+  raciocinio: string[];
+  /* Texto no formato de receituário (vias, itens numerados, posologia). */
+  prescricao?: string;
+  /* Modelo de registro em prontuário (ou de documento, nos temas legais). */
+  registro?: string;
+  rotuloRegistro?: string;
 };
 
 export type AreaFluxos = {
