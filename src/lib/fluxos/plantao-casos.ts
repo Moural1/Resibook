@@ -56,7 +56,7 @@ Paciente e esposa informados do diagnóstico e do procedimento.`,
   "rebaixamento-consciencia": {
     passoAPasso: [
       { etapa: "Chegada", texto: "Sala vermelha. ABCDE: via aérea pérvia? Respira? Pulso e PA? Glicemia capilar já no primeiro minuto." },
-      { etapa: "Corrigir o reversível", texto: "Glicemia < 70: glicose 50% EV (tiamina antes se etilista ou desnutrido). Miose e bradipneia: naloxona. Hipóxia: O2." },
+      { etapa: "Corrigir o reversível", texto: "Glicemia < 70: glicose 50% EV (tiamina antes se etilista ou desnutrido); sem acesso, glucagon 1 mg IM. Miose e bradipneia: naloxona. Hipóxia: O2." },
       { etapa: "Proteger a via aérea", texto: "Glasgow ≤ 8, vômitos sem proteção ou hipoventilação: intubação orotraqueal." },
       { etapa: "História com quem trouxe", texto: "Como foi encontrado, há quanto tempo, medicações e cartelas por perto, álcool e drogas, trauma, febre, convulsão, doenças prévias (DM, cirrose, renal, epilepsia)." },
       { etapa: "Exame", texto: "Glasgow, pupilas (tamanho, simetria, reflexo), sinais meníngeos, déficit focal, sinais de trauma, hálito, temperatura, estigmas de hepatopatia." },
@@ -218,7 +218,7 @@ HD: choque séptico de provável foco urinário (pielonefrite).
 Fazer 10 mg EV lento agora. Se a crise persistir após 5 minutos, repetir 10 mg.
 
 2) Fenitoína 50 mg/mL — 6 ampolas (5 mL)
-Diluir 28 mL (1.400 mg) em 250 mL de SF 0,9%. Correr em 30 minutos em bomba, com monitor cardíaco e PA.
+Diluir 28 mL (1.400 mg) em 250 mL de SF 0,9%. Correr em 30 minutos em bomba (até 50 mg/min; em idoso ou cardiopata, em 1 hora), com monitor cardíaco e PA.
 
 CUIDADOS
 
