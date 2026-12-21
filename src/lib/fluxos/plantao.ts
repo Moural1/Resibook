@@ -74,7 +74,6 @@ const DOR_TORACICA: Tema = {
   ],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "iam" }],
-    prescricoes: ["IAM"],
     acervo: ["coronariana", "Dissecção"],
   },
   calculadoras: [
@@ -153,7 +152,7 @@ const REBAIXAMENTO: Tema = {
   ],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "sepse" }],
-    prescricoes: ["CONVULSÃO"],
+    prescricoes: ["Convulsão"],
     acervo: ["Hipoglicemia", "Intoxicação"],
   },
   calculadoras: [
@@ -345,7 +344,7 @@ const CONVULSAO: Tema = {
   ],
   relacionados: {
     fluxos: [{ area: "pediatria", tema: "convulsoes" }],
-    prescricoes: ["CONVULSÃO"],
+    prescricoes: ["Convulsão"],
     acervo: ["Crise convulsiva", "Fenitoína"],
   },
 };
@@ -536,7 +535,7 @@ const DEFICIT_FOCAL: Tema = {
   ],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "avc" }],
-    prescricoes: ["PARALISIA DE BELL"],
+    prescricoes: ["Paralisia de Bell"],
     acervo: ["Trombólise", "Paralisia de Bell"],
   },
 };
@@ -596,7 +595,7 @@ const CRISE_HIPERTENSIVA: Tema = {
   ],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "hipertensao" }],
-    prescricoes: ["URGÊNCIA HIPERTENSIVA"],
+    prescricoes: ["Urgência hipertensiva"],
     acervo: ["hipertensiva"],
   },
 };
@@ -632,7 +631,7 @@ const SINUSITE: Tema = {
   ],
   oQueCai: ["Viral até 10 dias.", "Dupla piora sugere bacteriana.", "Edema periorbitário: complicação, TC e internação."],
   pegadinhas: ["\"Secreção amarelada ou esverdeada indica bactéria\" (a cor não diferencia viral de bacteriana)."],
-  relacionados: { prescricoes: ["RINOSSINUSITE"], acervo: ["Rinossinusite"] },
+  relacionados: { prescricoes: ["Rinossinusite"], acervo: ["Rinossinusite"] },
 };
 
 const TOSSE: Tema = {
@@ -670,7 +669,7 @@ const TOSSE: Tema = {
       { area: "clinica", tema: "tuberculose" },
       { area: "clinica", tema: "asma" },
     ],
-    prescricoes: ["TOSSE", "COQUELUCHE"],
+    prescricoes: ["Tosse", "Coqueluche"],
     acervo: ["Sintomáticos"],
   },
 };
@@ -703,7 +702,7 @@ const LOMBALGIA: Tema = {
   pegadinhas: ["\"Repouso absoluto acelera a melhora\" (atrasa)."],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "dor-cronica-articular" }],
-    prescricoes: ["LOMBALGIA", "DOR CIÁTICA"],
+    prescricoes: ["Lombalgia", "Dor ciática"],
     acervo: ["Lombalgia"],
   },
 };
@@ -736,7 +735,7 @@ const DOR_NO_CORPO: Tema = {
   pegadinhas: ["\"Plaquetas normais excluem dengue\" (no início podem estar normais)."],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "dengue" }],
-    prescricoes: ["CHIKUNGUNYA", "COVID"],
+    prescricoes: ["Chikungunya", "COVID"],
     acervo: ["Dengue", "Leptospirose"],
   },
   calculadoras: [
@@ -781,7 +780,7 @@ const INTOXICACAO_ALIMENTAR: Tema = {
   pegadinhas: ["\"Antidiarreico (loperamida) na diarreia com sangue\" (contraindicado)."],
   relacionados: {
     fluxos: [{ area: "clinica", tema: "diarreia" }],
-    prescricoes: ["GASTROENTERITE"],
+    prescricoes: ["Gastroenterite"],
     acervo: ["Diarreia", "Náuseas e vômitos"],
   },
 };
@@ -816,7 +815,7 @@ const CONJUNTIVITE: Tema = {
   ],
   oQueCai: ["Prurido = alérgica.", "Lente de contato + olho vermelho doloroso = ceratite (encaminhar).", "Corticoide tópico só com oftalmologista."],
   pegadinhas: ["\"Toda conjuntivite precisa de colírio antibiótico\" (viral não)."],
-  relacionados: { prescricoes: ["CONJUNTIVITE"], acervo: ["Conjuntivite"] },
+  relacionados: { prescricoes: ["Conjuntivite"], acervo: ["Conjuntivite"] },
 };
 
 const FEBRE: Tema = {
@@ -887,7 +886,7 @@ const LESAO_PELE: Tema = {
   oQueCai: ["Fasceíte: dor desproporcional.", "Zóster: aciclovir até 72 h.", "Escabiose: tratar todos os contactantes."],
   pegadinhas: ["\"Abscesso se trata só com antibiótico\" (o tratamento é drenar)."],
   relacionados: {
-    prescricoes: ["CELULITE", "ERISIPELA", "URTICÁRIA", "HERPES ZÓSTER", "ESCABIOSE", "ABCESSO"],
+    prescricoes: ["Celulite", "Erisipela", "Urticária", "Herpes zóster", "Escabiose", "Abcesso"],
     acervo: ["Celulite", "Urticária", "Escabiose"],
   },
 };
@@ -940,7 +939,7 @@ const RECEITA_ATESTADO: Tema = {
     "\"Colocar o CID por padrão no atestado\" (precisa de autorização do paciente).",
     "\"Atestado para o acompanhante\" (é declaração de comparecimento).",
   ],
-  relacionados: { prescricoes: ["CONTRAINDICADO"] },
+  relacionados: { prescricoes: ["Contraindicado"] },
 };
 
 const RETORNO_ALTA: Tema = {
