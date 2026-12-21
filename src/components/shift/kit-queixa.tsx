@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpenCheck, Calculator, CheckCircle2, ClipboardList, Search, Tags, Workflow } from "lucide-react";
 import { hrefCalculadora, hrefFluxo, type QueixaShift, type ValoresCaso } from "@/lib/shift/queixas";
+import { AREA_PLANTAO, hrefTemaPlantao, temaPlantaoPorTexto } from "@/lib/fluxos/plantao-indice";
 
 function busca(path: string, termo: string, param = "q") {
   return `${path}?${param}=${encodeURIComponent(termo)}`;
@@ -48,6 +49,8 @@ export default function KitQueixa({
 }) {
   const termos = queixa?.busca ?? { conduta: titulo, prescricao: titulo, cid: titulo };
   const calculadoras = (queixa?.calculadoras ?? []).filter((calc) => !(pediatrico && calc.adulto));
+  /* Queixa livre (fora da lista): procura o tema do plantão pelo texto. */
+  const temaLivre = queixa ? null : temaPlantaoPorTexto(titulo);
 
   return (
     <section id="kit-queixa" aria-label="Kit da queixa" className="scroll-mt-24 rounded-2xl border border-cyan-100 bg-gradient-to-b from-cyan-50/70 to-white p-4">
@@ -94,12 +97,22 @@ export default function KitQueixa({
                   key={hrefFluxo(fluxo) + fluxo.titulo}
                   href={hrefFluxo(fluxo)}
                   titulo={fluxo.titulo}
-                  detalhe={fluxo.colecao === "enamed" ? "Dossiê ENAMED" : "Temas por área"}
+                  detalhe={
+                    fluxo.colecao === "enamed"
+                      ? "Dossiê ENAMED"
+                      : fluxo.area === AREA_PLANTAO
+                      ? "Passo a passo e caso resolvido"
+                      : "Temas por área"
+                  }
                 />
               ))}
             </Grupo>
           ) : (
             <Grupo titulo="Estudo" icone={BookOpenCheck}>
+              {temaLivre ? (
+                <Item href={hrefTemaPlantao(temaLivre.id)} titulo={temaLivre.titulo} detalhe="Plantão de porta: passo a passo e caso resolvido" />
+              ) : null}
+              <Item href="/fluxos/plantao" titulo="Plantão de porta" detalhe="Os 22 temas do pronto atendimento" />
               <Item href="/fluxos" titulo="Fluxogramas" detalhe="Algoritmos por tema e Dossiê ENAMED" />
             </Grupo>
           )}

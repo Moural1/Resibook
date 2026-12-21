@@ -5,6 +5,9 @@ import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Landmark, Zap } from "
 import ModulePageHeader from "@/components/module-page-header";
 import Fluxograma from "@/components/fluxos/fluxograma";
 import { CasoResolvido, ContinueNoResibook, PassoAPasso } from "@/components/fluxos/plantao";
+import { BotaoFavorito } from "@/components/fluxos/favoritos";
+import OfflinePlantao from "@/components/fluxos/offline-plantao";
+import { AREA_PLANTAO } from "@/lib/fluxos/plantao-indice";
 import {
   GraficoIntervalosVisual,
   LinhaDoTempoVisual,
@@ -67,10 +70,11 @@ export default async function TemaFluxoPage({ params }: Props) {
         ].filter((metrica) => metrica.value > 0)}
         actions={
           <>
-            <Link href="/fluxos" className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium">
+            <Link href={`/fluxos/${area.id}`} className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium">
               <ArrowLeft className="h-4 w-4" />
-              Todos os temas
+              {area.id === AREA_PLANTAO ? "Plantão de porta" : `Temas de ${area.nome}`}
             </Link>
+            <BotaoFavorito area={area.id} tema={tema.id} titulo={tema.titulo} />
             <Link href={`/fluxos/${area.id}/relampago`} className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium">
               <Zap className="h-4 w-4" />
               Revisão relâmpago
@@ -78,6 +82,8 @@ export default async function TemaFluxoPage({ params }: Props) {
           </>
         }
       />
+
+      {area.id === AREA_PLANTAO ? <OfflinePlantao /> : null}
 
       <nav aria-label="Seções do tema" className="flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-xs font-medium text-slate-500">Ir para:</span>

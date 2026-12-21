@@ -192,7 +192,11 @@ export default function CaseRoutePage() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-slate-300 hover:bg-white hover:shadow-sm"
+                    className={`group rounded-2xl border p-4 transition hover:bg-white hover:shadow-sm ${
+                      item.href.startsWith("/fluxos/")
+                        ? "border-cyan-200 bg-cyan-50/70 hover:border-cyan-400"
+                        : "border-slate-200 bg-slate-50/70 hover:border-slate-300"
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600">

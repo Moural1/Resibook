@@ -97,6 +97,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [WELLS_TEP, NEWS2],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "dor-toracica", titulo: "Dor torácica — plantão de porta" },
       { colecao: "enamed", area: "clinica-medica", bloco: "algoritmos-clinica-medica", titulo: "STEMI e FA — algoritmos" },
       { colecao: "enamed", area: "clinica-medica", bloco: "apostas-clinica-medica", titulo: "TEP — investigação por probabilidade" },
     ],
@@ -113,6 +114,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [NEWS2, WELLS_TEP, CURB65],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "hipotensao-choque", titulo: "Choque e anafilaxia — plantão de porta" },
       { colecao: "temas", area: "clinica", tema: "insuficiencia-cardiaca", titulo: "Insuficiência cardíaca" },
       { colecao: "enamed", area: "clinica-medica", bloco: ENAMED_EMERGENCIA, titulo: "IC aguda — perfil hemodinâmico" },
     ],
@@ -130,6 +132,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [QSOFA],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "abdome-agudo-porta", titulo: "Abdome agudo — plantão de porta" },
       { colecao: "enamed", area: "cirurgia", bloco: "abdome-agudo", titulo: "Abdome agudo" },
       { colecao: "temas", area: "clinica", tema: "pancreatite", titulo: "Pancreatite" },
       { colecao: "temas", area: "cirurgia", tema: "vias-biliares", titulo: "Vias biliares" },
@@ -149,6 +152,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [GLASGOW],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "deficit-focal", titulo: "Déficit focal e AVC — plantão de porta" },
       { colecao: "enamed", area: "clinica-medica", bloco: "neurologia-clinica", titulo: "Neurologia clínica" },
       { colecao: "temas", area: "go", tema: "sindromes-hipertensivas", titulo: "Síndromes hipertensivas da gestação" },
     ],
@@ -165,6 +169,8 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [QSOFA, NEWS2, DENGUE, PROVA_DO_LACO],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "febre-adulto", titulo: "Febre no adulto — plantão de porta" },
+      { colecao: "temas", area: "plantao", tema: "dor-no-corpo-febre-aguda", titulo: "Dor no corpo e febre aguda" },
       { colecao: "enamed", area: "clinica-medica", bloco: ENAMED_EMERGENCIA, titulo: "Sepse x choque séptico" },
       { colecao: "temas", area: "clinica", tema: "dengue", titulo: "Dengue: manejo do MS" },
       { colecao: "enamed", area: "clinica-medica", bloco: "apostas-clinica-medica", titulo: "Sepse — tempo do antibiótico" },
@@ -183,6 +189,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "intoxicacao-alimentar", titulo: "Gastroenterite — plantão de porta" },
       { colecao: "enamed", area: "pediatria", bloco: "diarreia-desidratacao-e-gastro-pediatrica", titulo: "Diarreia — planos B e C" },
       { colecao: "enamed", area: "clinica-medica", bloco: "algoritmos-clinica-medica", titulo: "Dengue — hidratação" },
     ],
@@ -226,6 +233,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [GLASGOW],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "convulsao-estado-de-mal", titulo: "Crise convulsiva e estado de mal" },
       { colecao: "temas", area: "pediatria", tema: "convulsoes", titulo: "Convulsões (pediatria)" },
       { colecao: "temas", area: "go", tema: "sindromes-hipertensivas", titulo: "Síndromes hipertensivas da gestação" },
     ],
@@ -241,7 +249,10 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
       { id: "lb-trauma", texto: "Trauma significativo ou osteoporose", nivel: "amarelo", acao: "Pensar fratura." },
     ],
     calculadoras: [],
-    fluxos: [{ colecao: "enamed", area: "clinica-medica", bloco: "neurologia-clinica", titulo: "Hérnia de disco e compressão medular" }],
+    fluxos: [
+      { colecao: "temas", area: "plantao", tema: "lombalgia-porta", titulo: "Lombalgia — plantão de porta" },
+      { colecao: "enamed", area: "clinica-medica", bloco: "neurologia-clinica", titulo: "Hérnia de disco e compressão medular" },
+    ],
     busca: { conduta: "lombalgia", prescricao: "lombalgia", cid: "lombalgia" },
   },
   Tosse: {
@@ -254,6 +265,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [CURB65, CENTOR],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "tosse-porta", titulo: "Tosse — plantão de porta" },
       { colecao: "enamed", area: "clinica-medica", bloco: "algoritmos-clinica-medica", titulo: "TB sensível — algoritmo" },
       { colecao: "enamed", area: "clinica-medica", bloco: "infectologia-clinica", titulo: "Infectologia clínica" },
     ],
@@ -302,6 +314,7 @@ export const QUEIXAS_SHIFT: Record<string, QueixaShift> = {
     ],
     calculadoras: [],
     fluxos: [
+      { colecao: "temas", area: "plantao", tema: "crise-hipertensiva", titulo: "Crise hipertensiva — plantão de porta" },
       { colecao: "temas", area: "go", tema: "sindromes-hipertensivas", titulo: "Síndromes hipertensivas da gestação" },
       { colecao: "enamed", area: "ginecologia-obstetricia", bloco: "pre-natal-e-infeccoes-na-gestacao", titulo: "PA na gestação" },
     ],
