@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Landmark, Zap } from "lucide-react";
 import ModulePageHeader from "@/components/module-page-header";
 import Fluxograma from "@/components/fluxos/fluxograma";
+import { CasoResolvido, ContinueNoResibook, PassoAPasso } from "@/components/fluxos/plantao";
 import {
   GraficoIntervalosVisual,
   LinhaDoTempoVisual,
@@ -52,7 +53,9 @@ export default async function TemaFluxoPage({ params }: Props) {
         eyebrow={area.nome}
         title={tema.titulo}
         description={
-          tema.fonte
+          tema.passoAPasso
+            ? "Atendimento passo a passo, fluxograma de decisão, caso resolvido com prescrição e registro, e o que mais cai."
+            : tema.fonte
             ? "Protocolo oficial em fluxograma: classificação, condutas por grupo, quadros de referência e pontos de prova."
             : "Algoritmo de decisão, quadros comparativos, o que mais cai e as pegadinhas do tema."
         }
@@ -79,6 +82,7 @@ export default async function TemaFluxoPage({ params }: Props) {
       <nav aria-label="Seções do tema" className="flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-xs font-medium text-slate-500">Ir para:</span>
         {[
+          tema.passoAPasso?.length ? ["#secao-passo-a-passo", "Passo a passo"] : null,
           tema.calculadoras?.length ? ["#secao-calculadoras", "Calculadoras"] : null,
           tema.algoritmos?.length ? ["#secao-algoritmos", tema.algoritmos.length === 1 ? "Algoritmo" : "Algoritmos"] : null,
           tema.linhasDoTempo?.length ? ["#secao-linha-do-tempo", "Linha do tempo"] : null,
@@ -86,6 +90,8 @@ export default async function TemaFluxoPage({ params }: Props) {
           tema.quadros?.length ? ["#secao-quadros", tema.quadros.length === 1 ? "Quadro" : "Quadros"] : null,
           tema.oQueCai?.length ? ["#o-que-cai", "O que cai"] : null,
           tema.pegadinhas?.length ? ["#pegadinhas", "Pegadinhas"] : null,
+          tema.caso ? ["#secao-caso", "Caso resolvido"] : null,
+          tema.relacionados ? ["#secao-continue", "No Resibook"] : null,
         ]
           .filter((item): item is string[] => Boolean(item))
           .map(([href, rotulo]) => (
@@ -113,6 +119,12 @@ export default async function TemaFluxoPage({ params }: Props) {
             </a>
           </div>
         </aside>
+      ) : null}
+
+      {tema.passoAPasso?.length ? (
+        <Secao id="passo-a-passo" titulo="Passo a passo no plantão">
+          <PassoAPasso etapas={tema.passoAPasso} />
+        </Secao>
       ) : null}
 
       {tema.calculadoras?.length ? (
@@ -173,6 +185,12 @@ export default async function TemaFluxoPage({ params }: Props) {
         </Secao>
       ) : null}
 
+      {tema.caso ? (
+        <Secao id="caso" titulo="Caso resolvido">
+          <CasoResolvido caso={tema.caso} />
+        </Secao>
+      ) : null}
+
       {tema.oQueCai?.length ? (
         <div id="o-que-cai" className="scroll-mt-24">
           <OQueCai itens={tema.oQueCai} />
@@ -183,6 +201,12 @@ export default async function TemaFluxoPage({ params }: Props) {
         <div id="pegadinhas" className="scroll-mt-24">
           <Pegadinhas itens={tema.pegadinhas} />
         </div>
+      ) : null}
+
+      {tema.relacionados ? (
+        <Secao id="continue" titulo="Continue no Resibook">
+          <ContinueNoResibook relacionados={tema.relacionados} />
+        </Secao>
       ) : null}
 
       <nav aria-label="Outros temas da área" className="grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2">
