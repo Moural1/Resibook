@@ -1,4 +1,5 @@
 import { QUICK_COMPLAINTS, type QuickComplaint } from "@/lib/clinical-quick-complaints";
+import { hrefTemaPlantao, temaPlantaoPorTexto } from "@/lib/fluxos/plantao-indice";
 
 export type CaseRoute = {
   label: string;
@@ -305,6 +306,7 @@ export function buildCaseRouting(query: string): CaseRoutingResult {
   const searchTerm = complaint?.title || cleanQuery;
   const hint = (complaint && FLOW_HINTS[complaint.title]) || DEFAULT_HINT;
   const confidence = !cleanQuery ? "livre" : complaint ? "alta" : "moderada";
+  const temaPlantao = temaPlantaoPorTexto(cleanQuery, complaint?.title);
 
   return {
     query: cleanQuery,
@@ -316,6 +318,9 @@ export function buildCaseRouting(query: string): CaseRoutingResult {
     priorities: hint.priorities,
     riskPrompts: hint.riskPrompts,
     routes: [
+      ...(temaPlantao
+        ? [{ label: "Plantão de porta", intent: `${temaPlantao.titulo}: passo a passo e caso resolvido`, href: hrefTemaPlantao(temaPlantao.id) }]
+        : []),
       { label: "Caso", intent: "Estruturar primeira abordagem", href: queryHref("/caso-rapido", searchTerm) },
       { label: "Conduta", intent: "Abrir protocolos e condutas", href: queryHref("/condutas", searchTerm, "busca") },
       { label: "Risco", intent: "Checar red flags e bloqueios de alta", href: queryHref("/plantao/checklist-risco", searchTerm) },

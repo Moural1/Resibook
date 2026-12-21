@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, GitBranch, Search, Table2, Zap } from "lucide-react";
 import ModulePageHeader from "@/components/module-page-header";
 import ColecoesFluxos from "@/components/fluxos/colecoes";
+import { FavoritosFluxos, useFavoritosFluxos } from "@/components/fluxos/favoritos";
 import { AREAS_FLUXOS, contarRegras, textoDoTema, totaisFluxos } from "@/lib/fluxos";
 import { rankSearchResults } from "@/lib/search";
 
@@ -46,6 +47,8 @@ export default function FluxosIndice() {
       />
 
       <ColecoesFluxos ativa="temas" />
+
+      <FavoritosFluxosSeHouver />
 
       <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -90,7 +93,11 @@ export default function FluxosIndice() {
         <section key={area.id} aria-labelledby={`area-${area.id}`} className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 id={`area-${area.id}`} className="text-lg font-semibold text-slate-950">{area.nome}</h2>
+              <h2 id={`area-${area.id}`} className="text-lg font-semibold text-slate-950">
+                <Link href={`/fluxos/${area.id}`} className="transition hover:text-cyan-800">
+                  {area.nome}
+                </Link>
+              </h2>
               <p className="text-sm text-slate-500">
                 {area.temas.length} temas · {contarRegras(area)} regras relâmpago
               </p>
@@ -150,4 +157,10 @@ export default function FluxosIndice() {
       ))}
     </div>
   );
+}
+
+/* No índice geral, os favoritos só aparecem quando existe algum. */
+function FavoritosFluxosSeHouver() {
+  const favoritos = useFavoritosFluxos();
+  return favoritos.length ? <FavoritosFluxos /> : null;
 }

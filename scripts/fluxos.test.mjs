@@ -174,3 +174,40 @@ test("plantão de porta: prescrições revisadas não regridem", async () => {
   // Sulfonilureia: octreotida para hipoglicemia recorrente.
   assert.match(rx("rebaixamento-consciencia"), /Octreotida/);
 });
+
+test("plantão de porta: índice leve, busca por queixa e páginas offline", async () => {
+  const { GRUPOS_PLANTAO, TEMAS_PLANTAO, PAGINAS_OFFLINE_PLANTAO, temaPlantaoPorTexto } = await import("../src/lib/fluxos/plantao-indice.ts");
+  const area = AREAS_FLUXOS.find((item) => item.id === "plantao");
+  assert.deepEqual(
+    TEMAS_PLANTAO.map((tema) => [tema.id, tema.titulo]),
+    area.temas.map((tema) => [tema.id, tema.titulo]),
+    "o índice precisa ter os mesmos temas, na mesma ordem, de PLANTAO"
+  );
+  assert.deepEqual(GRUPOS_PLANTAO.map((grupo) => grupo.temas.length), [9, 8, 5]);
+  for (const tema of TEMAS_PLANTAO) {
+    for (const termo of tema.termos) assert.match(termo, /^[a-z0-9 ]+$/, `${tema.id}: termo sem acento e minúsculo (${termo})`);
+  }
+
+  const casos = [
+    ["Dor no peito há 2 horas", "dor-toracica"],
+    ["febre alta há 3 dias", "febre-adulto"],
+    ["Pressão alta e cefaleia", "crise-hipertensiva"],
+    ["Hipertensão no PA", "crise-hipertensiva"],
+    ["Vômitos / diarreia", "intoxicacao-alimentar"],
+    ["preciso de um atestado", "receita-e-atestado"],
+    ["suspeita de dengue", "dor-no-corpo-febre-aguda"],
+    ["Crise convulsiva", "convulsao-estado-de-mal"],
+    ["olho vermelho", "conjuntivite-porta"],
+  ];
+  for (const [texto, id] of casos) assert.equal(temaPlantaoPorTexto(texto)?.id, id, texto);
+  assert.equal(temaPlantaoPorTexto("vertigem"), null);
+  assert.equal(temaPlantaoPorTexto("", "Tosse")?.id, "tosse-porta", "usa o segundo texto quando o primeiro não casa");
+
+  const { readFile } = await import("node:fs/promises");
+  const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
+  const padrao = new RegExp(sw.match(/const PRECACHE_PATH = \/(.+)\/;/)[1]);
+  const limite = Number(sw.match(/const PRECACHE_LIMIT = (\d+);/)[1]);
+  assert.ok(PAGINAS_OFFLINE_PLANTAO.length <= limite);
+  for (const pagina of PAGINAS_OFFLINE_PLANTAO) assert.match(pagina, padrao, `${pagina} não passa no filtro do service worker`);
+  for (const proibida of ["/pacientes", "/meu-resibook", "/api/x", "/fluxos/../pacientes"]) assert.doesNotMatch(proibida, padrao);
+});
