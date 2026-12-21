@@ -99,13 +99,13 @@ const REBAIXAMENTO: Tema = {
         conduta("ABCDE; O2 se SpO2 < 94%; monitor; acesso venoso; glicemia capilar; Glasgow e pupilas"),
         decisao(
           "Glicemia < 70 mg/dL?",
-          ramo("Sim", conduta("Glicose 50% 40 a 50 mL EV (tiamina 100 mg EV antes se etilismo, desnutrição ou vômitos); repetir glicemia em 15 min")),
+          ramo("Sim", conduta("Glicose 50% 40 a 50 mL EV (tiamina 100 mg EV antes se etilismo, desnutrição ou vômitos); sem acesso venoso, glucagon 1 mg IM; repetir glicemia em 15 min")),
           ramo("Não", avaliar("Seguir a investigação"))
         ),
         decisao(
           "Pistas clínicas",
           ramo("Miose puntiforme e bradipneia", conduta("Opioide: naloxona 0,4 mg EV (ou 0,04 mg em usuário crônico, titulando), repetir até respirar bem")),
-          ramo("Febre, rigidez de nuca, petéquias", conduta("Meningite: colher hemocultura e iniciar ceftriaxona 2 g EV + dexametasona sem esperar TC ou líquor")),
+          ramo("Febre, rigidez de nuca, petéquias", conduta("Meningite: colher hemocultura e iniciar ceftriaxona 2 g EV 12/12 h + dexametasona 10 mg EV 6/6 h sem esperar TC ou líquor; > 50 anos, gestante ou imunossuprimido: associar ampicilina 2 g EV 4/4 h (Listeria)")),
           ramo("Déficit focal, assimetria de pupilas, cefaleia súbita", conduta("TC de crânio sem contraste com urgência (AVC, hemorragia, lesão expansiva)")),
           ramo("Pós-crise convulsiva", conduta("Proteger via aérea, investigar causa; se não acordar em 20 a 30 min, pensar em estado de mal não convulsivo")),
           ramo("Sem pista clara", conduta("Gasometria, eletrólitos (Na, Ca), ureia, creatinina, função hepática, amônia, ECG, toxicológico, TC de crânio"))
@@ -308,7 +308,7 @@ const CONVULSAO: Tema = {
           ramo("Não", avaliar("Investigar a causa: eletrólitos, glicemia, álcool, drogas, infecção do SNC, TC de crânio; nível sérico se usa anticonvulsivante")),
           ramo(
             "Sim (20 a 40 min)",
-            conduta("Fenitoína 20 mg/kg EV em SF 0,9%, até 50 mg/min, com monitor (hipotensão e arritmia) OU levetiracetam 60 mg/kg (máx. 4.500 mg) OU valproato 40 mg/kg (máx. 3.000 mg)"),
+            conduta("Fenitoína 20 mg/kg EV em SF 0,9%, até 50 mg/min (até 25 mg/min em idoso ou cardiopata), com monitor (hipotensão e arritmia) OU levetiracetam 60 mg/kg (máx. 4.500 mg) OU valproato 40 mg/kg (máx. 3.000 mg)"),
             decisao(
               "Persiste após a 2ª linha?",
               ramo("Sim: estado de mal refratário", conduta("Intubação e infusão contínua de midazolam ou propofol; UTI; EEG")),
@@ -834,7 +834,7 @@ const FEBRE: Tema = {
           "Grupo de risco ou gravidade?",
           ramo("Hipotensão, taquipneia, confusão, lactato alto", conduta("Sepse: pacote da 1ª hora (tema Sepse)")),
           ramo("Quimioterapia recente ou neutrófilos < 500", conduta("Neutropenia febril: hemoculturas e cefepime 2 g EV 8/8 h em até 1 h; antitérmico com paracetamol (sem dipirona)")),
-          ramo("Cefaleia, rigidez de nuca, petéquias", conduta("Meningite: ceftriaxona 2 g EV + dexametasona, sem esperar exames")),
+          ramo("Cefaleia, rigidez de nuca, petéquias", conduta("Meningite: ceftriaxona 2 g EV + dexametasona, sem esperar exames; ampicilina se > 50 anos ou imunossuprimido")),
           ramo(
             "Nenhum",
             conduta("Procurar foco: urina (EAS), pele e partes moles, dentes, garganta, pulmão; viagem e endemias (dengue, malária)"),
