@@ -71,6 +71,7 @@ Paciente e esposa informados do diagnóstico e do procedimento.`,
         "Hipoglicemia é a causa mais rápida de corrigir: glicose antes de qualquer exame.",
         "Sulfonilureia (glibenclamida) causa hipoglicemia prolongada e recorrente: não dar alta assim que acordar.",
         "Observar com glicemia capilar de 1/1 h e soro glicosado por pelo menos 24 h; suspender a glibenclamida.",
+        "Hipoglicemia que volta apesar do soro glicosado: octreotida, que bloqueia a liberação de insulina estimulada pela sulfonilureia.",
       ],
       prescricao: `USO ENDOVENOSO
 
@@ -84,7 +85,12 @@ CUIDADOS
 
 Glicemia capilar de 1/1 hora (se < 70 mg/dL, repetir glicose 50% 40 mL EV e avisar o médico).
 Dieta via oral assim que estiver alerta.
-Suspender glibenclamida.`,
+Suspender glibenclamida (não reintroduzir: sulfonilureia de ação longa é inapropriada no idoso).
+
+SE HIPOGLICEMIA RECORRENTE APESAR DO SORO GLICOSADO:
+
+3) Octreotida 0,1 mg/mL — 1 ampola
+Aplicar 0,5 mL (50 mcg) SC de 12/12 horas.`,
       registro: `Paciente trazida pela filha, encontrada sonolenta há cerca de 1 h. DM2 em uso de glibenclamida 5 mg 2x/dia.
 Glasgow 10 (AO 3, V 3, M 4), pupilas isocóricas e fotorreagentes, sem déficit focal, sem sinais meníngeos.
 Glicemia capilar 38 mg/dL às 09h05. Glicose 50% 50 mL EV às 09h07. Às 09h20: Glasgow 15, glicemia 142 mg/dL.
@@ -170,11 +176,12 @@ Fazer 2 g EV agora (após hemoculturas), 1 vez ao dia.
 3) Noradrenalina 4 mg/4 mL — 4 ampolas
 Diluir 4 ampolas em 234 mL de SG 5% (64 mcg/mL). Iniciar 0,1 mcg/kg/min em bomba (70 kg ≈ 6,5 mL/h) e titular para PAM ≥ 65 mmHg.
 
-4) Dipirona 1 g/2 mL — 1 ampola
-Fazer 1 g EV se T ≥ 37,8 °C, até de 6/6 horas.
+4) Paracetamol 750 mg — 1 comprimido (VO ou por sonda)
+Dar 1 comprimido se T ≥ 37,8 °C, até de 6/6 horas. Evitar dipirona EV enquanto hipotensa (pode piorar a hipotensão).
 
 CUIDADOS
 
+Internação recente, antibiótico nos últimos 90 dias ou colonização conhecida por bactéria multirresistente: trocar a ceftriaxona por piperacilina-tazobactam ou carbapenêmico, conforme a CCIH.
 Hemoculturas (2 pares) e urocultura antes do antibiótico.
 Lactato de controle em 2 horas.
 Sonda vesical de demora com diurese horária.`,
@@ -257,10 +264,16 @@ Correr a 125 mL/h.
 USO ORAL OU POR SONDA
 
 3) Carvão ativado — 50 g
-Diluir em 250 mL de água e administrar agora.
+Diluir em 250 mL de água e administrar agora, só com via aérea protegida (não dar se o nível de consciência estiver caindo: intubar antes).
+
+SE CONVULSÃO:
+
+4) Diazepam 10 mg/2 mL — 1 ampola
+Fazer 10 mg EV lento.
 
 CUIDADOS
 
+Gasometria após cada bolus de bicarbonato: alvo pH 7,45 a 7,55.
 Monitor cardíaco contínuo. ECG de 1/1 hora.
 Glicemia capilar de 4/4 horas.
 Observação contínua (risco de autoextermínio): acompanhante, retirar objetos cortantes.`,
@@ -343,8 +356,8 @@ Dose total 72 mg (0,9 mg/kg). Fazer 7,2 mg EV em bolus em 1 minuto e 64,8 mg em 
 
 CUIDADOS
 
-PA de 15/15 min nas primeiras 2 h; manter < 180/105 mmHg.
-NIHSS ao fim da infusão e em 24 h.
+PA e avaliação neurológica de 15/15 min por 2 h, de 30/30 min por 6 h e de hora em hora até completar 24 h; manter PA < 180/105 mmHg.
+Piora neurológica, cefaleia intensa, vômitos ou HAS aguda durante a infusão: suspender a alteplase e fazer TC de crânio.
 Não fazer antiagregante ou anticoagulante nas próximas 24 h.
 Jejum até teste de deglutição.
 TC de crânio de controle em 24 h.`,
@@ -535,7 +548,7 @@ Diluir 1 envelope em 1 litro de água. Tomar 1,2 litro por dia (1/3 do volume to
 Completar 3,6 litros de líquidos por dia (60 mL/kg), com mais volume nas primeiras horas.
 
 3) Dipirona 500 mg — 20 comprimidos
-Tomar 2 comprimidos de 6/6 horas se dor ou febre.
+Tomar 1 comprimido até de 6/6 horas se dor ou febre.
 
 ORIENTAÇÕES
 -Não usar AAS, ibuprofeno, diclofenaco, nimesulida ou outros anti-inflamatórios.
@@ -564,23 +577,24 @@ Conduta: hidratação oral 60 mL/kg/dia, dipirona, orientações e cartão de ac
       historia: "Homem, 35 anos, 70 kg. Vômitos e diarreia aquosa há 6 horas, iniciados 4 horas após uma festa (salpicão com maionese). A esposa e o filho estão com o mesmo quadro. Sem sangue nas fezes, sem febre. Sedento, olhos fundos, sinal da prega desaparece lentamente.",
       raciocinio: [
         "Início poucas horas após a refeição, vários doentes: toxina pré-formada (provável S. aureus), autolimitada.",
-        "Alguma desidratação: plano B na unidade (SRO 50 a 100 mL/kg em 4 a 6 h).",
+        "Alguma desidratação: plano B na unidade (SRO 50 a 100 mL/kg em 4 a 6 h, como orientação inicial, guiado pela sede).",
+        "Vômitos persistentes atrapalhando o plano B: ondansetrona, dose do MS para adulto de 8 mg.",
         "Sem sangue: sem antibiótico. Surto: notificar.",
       ],
       prescricao: `NA UNIDADE
 
 1) Sais de reidratação oral
-Oferecer 3,5 a 7 litros (50 a 100 mL/kg) em 4 a 6 horas, em pequenos goles. Reavaliar a cada hora.
+Oferecer em pequenos goles, conforme a sede, até desaparecerem os sinais de desidratação. Orientação inicial: 50 a 100 mL/kg (média de 75 mL/kg, cerca de 5 litros em 70 kg) em 4 a 6 horas. Reavaliar a cada hora.
 
-2) Ondansetrona 4 mg — 1 comprimido orodispersível
-Dissolver na língua agora, se os vômitos impedirem a hidratação.
+2) Ondansetrona 8 mg — 1 comprimido orodispersível
+Dissolver na língua agora, se os vômitos persistirem e impedirem a hidratação.
 
 PARA CASA (APÓS HIDRATADO)
 
 1) Sais de reidratação oral — 5 envelopes
 Diluir 1 envelope em 1 litro de água. Tomar 1 copo após cada evacuação ou vômito.
 
-2) Ondansetrona 4 mg — 6 comprimidos orodispersíveis
+2) Ondansetrona 8 mg — 6 comprimidos orodispersíveis
 Dissolver 1 comprimido na língua de 8/8 horas se náusea ou vômitos.
 
 ORIENTAÇÕES
@@ -643,14 +657,16 @@ Conduta: lubrificante, compressas frias, medidas de higiene; atestado de 5 dias;
         "Quimioterapia recente + febre: neutropenia febril até prova em contrário (nadir entre 7 e 14 dias).",
         "Não esperar o hemograma: hemoculturas e antibiótico de amplo espectro em até 1 hora.",
         "Estável: calcular o MASCC com o hemograma; alto risco ou dúvida, internar.",
+        "Antitérmico: paracetamol. Dipirona pode causar agranulocitose e não deve ser usada no paciente neutropênico.",
       ],
       prescricao: `USO ENDOVENOSO
 
 1) Cefepime 2 g — 1 frasco
 Fazer 2 g EV agora e de 8/8 horas (após hemoculturas).
 
-2) Dipirona 1 g/2 mL — 1 ampola
-Fazer 1 g EV se T ≥ 37,8 °C, até de 6/6 horas.
+2) Paracetamol 750 mg — 1 comprimido
+Tomar 1 comprimido se T ≥ 37,8 °C, até de 6/6 horas.
+Não usar dipirona (risco de agranulocitose) nem anti-inflamatórios no paciente neutropênico.
 
 CUIDADOS
 
@@ -684,7 +700,7 @@ Conduta: hemoculturas às 22h05 (periférica e do cateter); cefepime 2 g EV às 
       prescricao: `USO ORAL
 
 1) Cefalexina 500 mg — 28 cápsulas
-Tomar 1 cápsula de 6/6 horas por 7 dias.
+Tomar 1 cápsula de 6/6 horas por 5 dias; manter até 7 dias se ainda houver melhora incompleta no retorno.
 
 2) Dipirona 500 mg — 20 comprimidos
 Tomar 1 a 2 comprimidos de 6/6 horas se dor ou febre.

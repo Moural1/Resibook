@@ -765,7 +765,7 @@ const INTOXICACAO_ALIMENTAR: Tema = {
         decisao(
           "Hidratação",
           ramo("Sem desidratação", conduta("Plano A: SRO após cada evacuação, alimentação mantida; zinco em criança")),
-          ramo("Alguma desidratação", conduta("Plano B: SRO 50 a 100 mL/kg em 4 a 6 h na unidade; ondansetrona se vômitos impedem a hidratação")),
+          ramo("Alguma desidratação", conduta("Plano B: SRO 50 a 100 mL/kg em 4 a 6 h na unidade, conforme a sede; ondansetrona (adulto 8 mg) se vômitos persistentes")),
           ramo("Desidratação grave", conduta("Plano C: SF 0,9% EV (≥ 5 anos: 30 mL/kg em 30 min + Ringer 70 mL/kg em 2 h 30)"))
         ),
         decisao(
@@ -833,7 +833,7 @@ const FEBRE: Tema = {
         decisao(
           "Grupo de risco ou gravidade?",
           ramo("Hipotensão, taquipneia, confusão, lactato alto", conduta("Sepse: pacote da 1ª hora (tema Sepse)")),
-          ramo("Quimioterapia recente ou neutrófilos < 500", conduta("Neutropenia febril: hemoculturas e cefepime 2 g EV 8/8 h em até 1 h")),
+          ramo("Quimioterapia recente ou neutrófilos < 500", conduta("Neutropenia febril: hemoculturas e cefepime 2 g EV 8/8 h em até 1 h; antitérmico com paracetamol (sem dipirona)")),
           ramo("Cefaleia, rigidez de nuca, petéquias", conduta("Meningite: ceftriaxona 2 g EV + dexametasona, sem esperar exames")),
           ramo(
             "Nenhum",
