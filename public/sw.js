@@ -35,16 +35,28 @@ self.addEventListener("message", (event) => {
     event.waitUntil(caches.delete(PAGES_CACHE));
     return;
   }
-  if (event.data && event.data.type === "resibook:precache" && Array.isArray(event.data.urls)) {
-    const paths = event.data.urls.filter((path) => typeof path === "string" && PRECACHE_PATH.test(path)).slice(0, PRECACHE_LIMIT);
-    const source = event.source;
+  const data = event.data;
+  if (!data || !Array.isArray(data.urls)) return;
+  const paths = data.urls.filter((path) => typeof path === "string" && PRECACHE_PATH.test(path)).slice(0, PRECACHE_LIMIT);
+  if (data.type === "resibook:precache") {
+    /* Avisa todas as abas: quem pediu pode já ter mudado de página. */
     event.waitUntil(
-      precachePages(paths).then((result) => {
-        if (source) source.postMessage({ type: "resibook:precache-done", ...result });
-      })
+      precachePages(paths)
+        .then(() => countCached(paths))
+        .then((result) => self.clients.matchAll({ type: "window" }).then((clients) => clients.forEach((client) => client.postMessage(result))))
     );
+  } else if (data.type === "resibook:precache-status") {
+    const source = event.source;
+    event.waitUntil(countCached(paths).then((result) => source && source.postMessage(result)));
   }
 });
+
+async function countCached(paths) {
+  const pages = await caches.open(PAGES_CACHE);
+  let ok = 0;
+  for (const path of paths) if (await pages.match(path)) ok += 1;
+  return { type: "resibook:precache-done", ok, total: paths.length };
+}
 
 /* Guarda as páginas pedidas e os arquivos /_next/static que elas carregam.
    Só guarda resposta 200 sem redirecionamento (sem login, nada é guardado). */
