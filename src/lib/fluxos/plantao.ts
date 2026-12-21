@@ -891,6 +891,267 @@ const LESAO_PELE: Tema = {
   },
 };
 
+const DOR_DE_GARGANTA: Tema = {
+  id: "dor-de-garganta",
+  titulo: "Dor de garganta (faringoamigdalite)",
+  fonte: {
+    titulo: "Shulman ST, et al. Clinical Practice Guideline for the Diagnosis and Management of Group A Streptococcal Pharyngitis: 2012 Update by the Infectious Diseases Society of America. Clin Infect Dis. 2012;55(10):e86-102.",
+    url: "https://doi.org/10.1093/cid/cis629",
+  },
+  revisar: [
+    "A maioria é viral: tosse, coriza, rouquidão, conjuntivite e aftas falam a favor de vírus.",
+    "Centor/McIsaac: febre > 38 °C, ausência de tosse, adenomegalia cervical anterior dolorosa, exsudato ou edema de amígdalas; +1 ponto de 3 a 14 anos e −1 a partir de 45 anos.",
+    "Antibiótico é para o estreptococo do grupo A (prevenir febre reumática e abscesso): amoxicilina ou penicilina por 10 dias, ou penicilina benzatina em dose única.",
+  ],
+  algoritmos: [
+    {
+      titulo: "Dor de garganta no plantão",
+      passos: [
+        cenario("Dor de garganta, dor para engolir, com ou sem febre"),
+        decisao(
+          "Sinal de alarme? (trismo, voz abafada, desvio da úvula, sialorreia, estridor, dispneia, dor cervical com rigidez, aspecto toxêmico)",
+          ramo("Sim", conduta("Pensar abscesso periamigdaliano ou retrofaríngeo e epiglotite: priorizar via aérea, otorrino, antibiótico EV; em criança com estridor, não examinar a orofaringe à força")),
+          ramo(
+            "Não",
+            avaliar("Calcular Centor/McIsaac"),
+            decisao(
+              "Pontuação",
+              ramo("0 a 1", conduta("Provável viral: analgésico e hidratação; sem antibiótico e sem teste")),
+              ramo("2 a 3", conduta("Teste rápido para estreptococo, se disponível: positivo trata, negativo não trata (adulto). Sem teste, decidir pela clínica e combinar retorno")),
+              ramo("4 ou mais", conduta("Alta probabilidade: testar se possível ou tratar: amoxicilina por 10 dias ou penicilina benzatina dose única"))
+            )
+          )
+        ),
+      ],
+    },
+  ],
+  quadros: [
+    {
+      titulo: "Antibiótico na faringite estreptocócica (IDSA 2012)",
+      colunas: ["Situação", "Opção", "Duração"],
+      linhas: [
+        ["Primeira escolha", "Amoxicilina 50 mg/kg 1x/dia (máx. 1 g) ou 25 mg/kg 12/12 h (máx. 500 mg por dose); adulto: 500 mg 12/12 h", "10 dias"],
+        ["Adesão duvidosa ou vômitos", "Penicilina G benzatina IM: 600.000 UI se < 27 kg; 1.200.000 UI se ≥ 27 kg", "Dose única"],
+        ["Alergia sem anafilaxia", "Cefalexina 20 mg/kg/dose 12/12 h (máx. 500 mg por dose)", "10 dias"],
+        ["Alergia com anafilaxia", "Azitromicina 12 mg/kg 1x/dia (máx. 500 mg) ou clindamicina 7 mg/kg/dose 8/8 h (máx. 300 mg por dose)", "5 dias (azitromicina); 10 dias (clindamicina)"],
+      ],
+    },
+  ],
+  oQueCai: [
+    "Amoxicilina na mononucleose causa exantema.",
+    "Tratar o estreptococo até 9 dias após o início dos sintomas ainda previne febre reumática.",
+    "Amoxicilina com clavulanato não é primeira escolha: o estreptococo do grupo A não produz betalactamase.",
+  ],
+  pegadinhas: [
+    "\"Exsudato é sinal de bactéria\" (adenovírus e Epstein-Barr também dão exsudato).",
+    "\"Ciprofloxacino para amigdalite\" (não cobre bem o estreptococo).",
+  ],
+  calculadoras: [{ id: "centor-mcisaac", nome: "Centor/McIsaac", descricao: "Probabilidade de faringite estreptocócica." }],
+  relacionados: {
+    fluxos: [{ area: "pediatria", tema: "febre-reumatica" }],
+    prescricoes: ["Amigdalite"],
+    acervo: ["Amigdalite"],
+  },
+};
+
+const DISURIA_ITU: Tema = {
+  id: "disuria-itu",
+  titulo: "Disúria e infecção urinária",
+  fonte: {
+    titulo: "Gupta K, et al. International Clinical Practice Guidelines for the Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women: 2010 Update by the IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-20.",
+    url: "https://doi.org/10.1093/cid/ciq257",
+    nota: "Gestante: protocolo FEBRASGO de ITU na gestação (2018), adotado no protocolo da Prefeitura de São Paulo.",
+  },
+  revisar: [
+    "Cistite em mulher não gestante, sem febre e sem corrimento: diagnóstico clínico; urocultura não é obrigatória.",
+    "Febre, calafrio, dor lombar ou Giordano positivo: pielonefrite. Nitrofurantoína e fosfomicina não servem para pielonefrite.",
+    "Gestante: sempre urocultura, tratar por 7 dias e repetir a urocultura 7 dias após o fim; evitar quinolona, e SMX-TMP no 1º trimestre e no fim da gestação.",
+  ],
+  algoritmos: [
+    {
+      titulo: "Disúria no plantão",
+      passos: [
+        cenario("Disúria, polaciúria, urgência, dor suprapúbica"),
+        avaliar("Corrimento ou prurido vaginal: pensar vulvovaginite ou IST e examinar. β-hCG se possível gestação"),
+        decisao(
+          "Quem é e como está?",
+          ramo("Mulher não gestante, sem febre e sem dor lombar", conduta("Cistite não complicada: nitrofurantoína 100 mg 6/6 h por 5 a 7 dias ou fosfomicina 3 g dose única; quinolona não é primeira escolha")),
+          ramo(
+            "Febre, calafrio, dor lombar ou Giordano +",
+            decisao(
+              "Gravidade? (sepse, vômitos que impedem via oral, gestante, obstrução, imunossupressão)",
+              ramo("Sim", conduta("Internar: urocultura e hemoculturas; ceftriaxona 1 a 2 g EV 1x/dia; USG se suspeita de obstrução ou sem melhora em 48 a 72 h")),
+              ramo("Não", conduta("Pielonefrite ambulatorial: urocultura; ciprofloxacino 500 mg 12/12 h por 7 dias (se resistência local > 10%, dose inicial de ceftriaxona 1 g); reavaliar em 48 a 72 h"))
+            )
+          ),
+          ramo("Gestante", conduta("Urocultura sempre. Cistite: nitrofurantoína 100 mg 6/6 h ou cefalexina 500 mg 6/6 h por 7 dias. Pielonefrite: internar e ceftriaxona EV")),
+          ramo("Homem", conduta("ITU complicada: urocultura; tratar 7 dias se afebril; febre, dor perineal ou próstata dolorosa ao toque: prostatite, tratamento mais longo"))
+        ),
+      ],
+    },
+  ],
+  oQueCai: [
+    "Bacteriúria assintomática só se trata na gestante e antes de procedimento urológico.",
+    "Nitrofurantoína não atinge rim nem próstata.",
+    "Pielonefrite sem melhora em 48 a 72 h: imagem para obstrução ou abscesso.",
+  ],
+  pegadinhas: [
+    "\"Nitrito negativo exclui ITU\" (Enterococcus e Staphylococcus saprophyticus não produzem nitrito).",
+    "\"Tratar urina turva ou com cheiro forte em idoso sem sintomas\" (é bacteriúria assintomática).",
+  ],
+  relacionados: {
+    fluxos: [{ area: "go", tema: "vulvovaginites" }],
+    prescricoes: ["ITU simples", "Pielonefrite", "ITU em homem"],
+    acervo: ["ITU"],
+  },
+};
+
+const FERIMENTO_TETANO: Tema = {
+  id: "ferimento-e-tetano",
+  titulo: "Ferimento, sutura e tétano",
+  fonte: {
+    titulo: "Ministério da Saúde. Guia de Vigilância em Saúde, volume 1, 6ª ed. (2024): tétano acidental, condutas profiláticas de acordo com o tipo de ferimento e a situação vacinal.",
+    url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigilancia/guia-de-vigilancia-em-saude-volume-1-6a-edicao/view",
+    nota: "SAT 5.000 UI IM ou IGHAT 250 UI IM, em local diferente da vacina.",
+  },
+  revisar: [
+    "Risco mínimo: ferimento superficial, limpo, sem corpo estranho ou tecido desvitalizado. Alto risco: profundo ou sujo, com corpo estranho ou tecido desvitalizado, queimadura, puntiforme, por arma branca ou de fogo, mordedura, politrauma, fratura exposta.",
+    "Soro (SAT 5.000 UI IM ou IGHAT 250 UI IM) só entra em alto risco com vacinação incerta ou < 3 doses, ou em imunodeprimido, desnutrido grave ou idoso. IGHAT no lugar do SAT em imunodeprimido ou se reação prévia a soro heterólogo.",
+    "Vacina: dT a partir dos 7 anos; dTpa na gestante. Antibiótico não substitui limpeza, desbridamento e imunização.",
+  ],
+  algoritmos: [
+    {
+      titulo: "Profilaxia do tétano (Ministério da Saúde)",
+      passos: [
+        cenario("Ferimento: lavar com SF 0,9%, remover corpo estranho e desbridar tecido desvitalizado"),
+        decisao(
+          "História vacinal contra tétano",
+          ramo("Incerta ou < 3 doses", conduta("Vacinar (dT) e aprazar as doses para completar o esquema; SAT ou IGHAT se ferimento de alto risco")),
+          ramo("≥ 3 doses, última há < 5 anos", conduta("Nem vacina nem soro, qualquer ferimento")),
+          ramo("≥ 3 doses, última há 5 a 10 anos", conduta("Risco mínimo: nada. Alto risco: 1 reforço de dT; soro só se imunodeprimido, desnutrido grave ou idoso")),
+          ramo("≥ 3 doses, última há ≥ 10 anos", conduta("1 reforço de dT. Alto risco: soro se imunodeprimido, desnutrido grave, idoso ou se os cuidados com a ferida não forem adequados"))
+        ),
+      ],
+    },
+    {
+      titulo: "Fechar ou não fechar",
+      passos: [
+        cenario("Laceração: hemostasia, exploração (tendão, nervo, corpo estranho) e teste de sensibilidade e força distal"),
+        decisao(
+          "Tipo de ferida",
+          ramo("Limpa e recente", conduta("Irrigar com SF, anestesia local (lidocaína 1 a 2%, até 4,5 mg/kg sem vasoconstritor) e sutura primária")),
+          ramo("Contaminada ou sinais de infecção", conduta("Limpeza exaustiva e desbridamento; fechar só se ficar limpa, senão deixar aberta e reavaliar em 48 a 72 h")),
+          ramo("Mordedura", conduta("Em geral não suturar (mão nunca); face pode ser aproximada com pontos isolados; ver tema Mordedura e raiva")),
+          ramo("Lesão de tendão, nervo, vaso ou articulação", conduta("Encaminhar para cirurgia (ortopedia, plástica ou vascular)"))
+        ),
+      ],
+    },
+  ],
+  quadros: [
+    {
+      titulo: "Retirada de pontos (referência)",
+      colunas: ["Local", "Dias"],
+      linhas: [
+        ["Face", "3 a 5"],
+        ["Couro cabeludo", "7 a 10"],
+        ["Tronco e membros", "10 a 14"],
+        ["Sobre articulação ou área de tensão", "14 ou mais"],
+      ],
+    },
+  ],
+  oQueCai: [
+    "Última dose há menos de 5 anos: nada, mesmo em ferimento de alto risco.",
+    "Ferimento grave antecipa o reforço para 5 anos da última dose.",
+    "Vacina e soro no mesmo dia, em locais diferentes.",
+  ],
+  pegadinhas: [
+    "\"Ferimento sujo em vacinado há 12 anos precisa de soro\" (só reforço, salvo imunodeprimido, desnutrido grave, idoso ou cuidado inadequado com a ferida).",
+    "\"Ferrugem é o que transmite tétano\" (o risco é a contaminação e o tecido desvitalizado, não a ferrugem).",
+  ],
+  relacionados: {
+    fluxos: [{ area: "plantao", tema: "mordedura-e-raiva" }],
+    prescricoes: ["Suturas"],
+    acervo: ["Sutura"],
+  },
+};
+
+const MORDEDURA_RAIVA: Tema = {
+  id: "mordedura-e-raiva",
+  titulo: "Mordedura e profilaxia da raiva",
+  fonte: {
+    titulo: "Prefeitura de São Paulo (SMS/COVISA). Raiva humana: protocolo de atendimento em casos de acidentes com animais potencialmente transmissores de raiva, atualizado em novembro de 2022, conforme as normas do Ministério da Saúde.",
+    url: "https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/saude/protocolo_atendimento_raiva_humana_11_2022.pdf",
+    nota: "Todo atendimento antirrábico é notificado no SINAN (ficha de atendimento antirrábico humano).",
+  },
+  revisar: [
+    "Lavar imediatamente com água corrente e sabão por pelo menos 15 minutos; depois antisséptico (PVPI, clorexidina ou álcool iodado) uma única vez.",
+    "Cão ou gato sadio que pode ser observado: observar 10 dias, sem vacina, mesmo em acidente grave. Morcego e silvestres (sagui, macaco, raposa, gambá, quati), mesmo domiciliados: sempre soro + vacina.",
+    "Rato, camundongo, hamster, porquinho-da-índia e coelho não transmitem raiva: sem profilaxia.",
+  ],
+  algoritmos: [
+    {
+      titulo: "Acidente com animal",
+      passos: [
+        cenario("Mordedura, arranhadura ou lambedura por mamífero"),
+        conduta("Lavar com água e sabão por 15 min; avaliar o tétano (tema Ferimento e tétano); notificar no SINAN"),
+        avaliar("Classificar o acidente em leve ou grave (quadro abaixo)"),
+        decisao(
+          "Animal agressor",
+          ramo("Cão ou gato sadio e observável", conduta("Observar o animal por 10 dias, sem profilaxia. Se adoecer, morrer ou sumir: iniciar conforme a gravidade")),
+          ramo(
+            "Cão ou gato desaparecido, morto ou com sinais de raiva",
+            decisao(
+              "Acidente",
+              ramo("Leve", conduta("Vacina: 4 doses (dias 0, 3, 7 e 14)")),
+              ramo("Grave", conduta("Soro + vacina 4 doses"))
+            )
+          ),
+          ramo("Morcego ou silvestre, mesmo domiciliado", conduta("Sempre soro + vacina 4 doses, qualquer gravidade")),
+          ramo("Herbívoro de produção (boi, cavalo, cabra, porco)", conduta("Leve: vacina 4 doses. Grave: soro + vacina 4 doses")),
+          ramo("Roedor urbano ou coelho", conduta("Sem profilaxia antirrábica"))
+        ),
+      ],
+    },
+  ],
+  quadros: [
+    {
+      titulo: "Acidente leve x grave",
+      colunas: ["Critério", "Leve", "Grave"],
+      linhas: [
+        ["Local", "Tronco e membros (exceto mãos, polpas digitais e planta dos pés)", "Cabeça, face, pescoço, mãos, polpas digitais, planta dos pés"],
+        ["Profundidade", "Superficial, sem sangramento", "Profundo (com sangramento) ou puntiforme"],
+        ["Extensão", "Único e pouco extenso", "Múltiplo ou extenso"],
+        ["Lambedura", "Pele com lesão superficial", "Mucosa, ou pele com lesão grave (pele íntegra não é risco)"],
+      ],
+    },
+    {
+      titulo: "Vacina e soro",
+      colunas: ["Item", "Como fazer"],
+      linhas: [
+        ["Vacina IM", "0,5 ou 1 mL (conforme o fabricante) nos dias 0, 3, 7 e 14; deltoide (vasto lateral em < 2 anos); nunca no glúteo"],
+        ["Vacina intradérmica", "0,1 mL em 2 sítios (0,2 mL) nos dias 0, 3, 7 e 14; não usar em imunodeprimido ou em uso de cloroquina"],
+        ["Soro", "SAR 40 UI/kg ou IGHAR 20 UI/kg; infiltrar todo (ou o máximo) na lesão e o restante IM; até o 7º dia após a 1ª dose da vacina; observar 2 h após o SAR"],
+        ["Reexposição", "Esquema completo há ≤ 90 dias: nada. Há > 90 dias: 2 doses (dias 0 e 3), sem soro. Imunodeprimido: sempre soro + vacina"],
+        ["Faltoso", "Não reiniciar: aplicar no dia em que comparecer e manter os intervalos"],
+      ],
+    },
+  ],
+  oQueCai: [
+    "Morcego: sempre soro + vacina.",
+    "Cão ou gato observável: observar 10 dias, mesmo em acidente grave.",
+    "Soro só até o 7º dia após a 1ª dose da vacina.",
+  ],
+  pegadinhas: [
+    "\"Animal vacinado dispensa a profilaxia\" (o histórico vacinal do animal não basta).",
+    "\"Suturar a mordedura como qualquer corte\" (em geral não suturar; se necessário, pontos isolados, e o soro infiltrado 30 a 60 min antes).",
+  ],
+  relacionados: {
+    fluxos: [{ area: "plantao", tema: "ferimento-e-tetano" }],
+    prescricoes: ["Profilaxia raiva"],
+    acervo: ["Raiva"],
+  },
+};
+
 /* ------------------------------------------------------- Segurança legal */
 
 const RECEITA_ATESTADO: Tema = {
@@ -1135,6 +1396,10 @@ export const PLANTAO: AreaFluxos = {
     CONJUNTIVITE,
     FEBRE,
     LESAO_PELE,
+    DOR_DE_GARGANTA,
+    DISURIA_ITU,
+    FERIMENTO_TETANO,
+    MORDEDURA_RAIVA,
     RECEITA_ATESTADO,
     RETORNO_ALTA,
     REFERENCIAR,
@@ -1151,6 +1416,10 @@ export const PLANTAO: AreaFluxos = {
     { tema: "Gestante crítica", texto: "Zuspan: 4 g EV + 1 g/h. Antídoto: gluconato de cálcio. HPP: ácido tranexâmico 1 g até 3 h." },
     { tema: "Crise hipertensiva", texto: "Emergência = lesão aguda de órgão-alvo. Sem lesão: via oral e seguimento. Nifedipino SL nunca." },
     { tema: "Febre", texto: "Quimioterapia recente + febre = neutropenia febril: cefepime em até 1 h." },
+    { tema: "Garganta", texto: "Centor/McIsaac 0 a 1: viral, sem antibiótico. Estreptococo: amoxicilina 10 dias ou penicilina benzatina 1.200.000 UI (≥ 27 kg)." },
+    { tema: "ITU", texto: "Cistite: nitrofurantoína ou fosfomicina 3 g. Febre ou dor lombar = pielonefrite: nitrofurantoína não serve." },
+    { tema: "Tétano", texto: "Última dose há < 5 anos: nada. Alto risco com esquema incerto ou < 3 doses: vacina + SAT 5.000 UI ou IGHAT 250 UI." },
+    { tema: "Raiva", texto: "Cão ou gato observável: observar 10 dias. Morcego: sempre soro + vacina (dias 0, 3, 7 e 14)." },
     { tema: "Atestado", texto: "CID só com autorização expressa do paciente, escrita no atestado (Res. CFM 1.658/2002)." },
     { tema: "Pronto-socorro", texto: "Permanência máxima de 24 h no PS (Res. CFM 2.077/2014); classificação de risco obrigatória." },
     { tema: "Transferência", texto: "Estabilizar, falar com o médico receptor e mandar relatório assinado; a responsabilidade é de quem transfere até o recebimento (Res. CFM 1.672/2003)." },
