@@ -3,12 +3,12 @@ import test from "node:test";
 
 const { AREAS_FLUXOS, totaisFluxos, encontrarTema, vizinhos, textoDoTema } = await import("../src/lib/fluxos/index.ts");
 
-test("fluxogramas: 6 áreas, 89 temas e 166 regras (relâmpago + raio-X)", () => {
+test("fluxogramas: 6 áreas, 93 temas e 170 regras (relâmpago + raio-X)", () => {
   const totais = totaisFluxos();
   assert.equal(totais.areas, 6);
-  assert.equal(totais.temas, 89);
-  assert.equal(totais.regras, 166);
-  assert.equal(totais.algoritmos, 70);
+  assert.equal(totais.temas, 93);
+  assert.equal(totais.regras, 170);
+  assert.equal(totais.algoritmos, 75);
 });
 
 test("fluxogramas: ids únicos e todo tema tem conteúdo", () => {
@@ -133,7 +133,7 @@ test("plantão de porta: passo a passo, caso resolvido e ligações válidas", a
   const calculadoras = new Set(clinicalCalculators.map((calculadora) => calculadora.id));
   const plantao = AREAS_FLUXOS.find((area) => area.id === "plantao");
   assert.ok(plantao, "área plantao ausente");
-  assert.equal(plantao.temas.length, 22);
+  assert.equal(plantao.temas.length, 26);
   for (const tema of plantao.temas) {
     assert.ok((tema.passoAPasso?.length ?? 0) >= 5, `${tema.id}: passo a passo curto`);
     assert.ok(tema.caso?.historia && tema.caso.raciocinio.length >= 2, `${tema.id}: caso incompleto`);
@@ -148,6 +148,10 @@ test("plantão de porta: passo a passo, caso resolvido e ligações válidas", a
     "deficit-focal": ["0,9 mg/kg", "4,5 h"],
     "receita-e-atestado": ["autorização expressa"],
     "comunicar-obito": ["IML", "SVO"],
+    "dor-de-garganta": ["1.200.000 UI", "10 dias"],
+    "disuria-itu": ["fosfomicina 3 g", "Nitrofurantoína e fosfomicina não servem para pielonefrite"],
+    "ferimento-e-tetano": ["SAT 5.000 UI", "IGHAT 250 UI", "≥ 3 doses, última há < 5 anos", "soro não indicado"],
+    "mordedura-e-raiva": ["dias 0, 3, 7 e 14", "SAR 40 UI/kg", "IGHAR 20 UI/kg", "7º dia", "observar 10 dias"],
   };
   for (const [id, trechos] of Object.entries(doses)) {
     const { tema } = encontrarTema("plantao", id);
@@ -183,7 +187,7 @@ test("plantão de porta: índice leve, busca por queixa e páginas offline", asy
     area.temas.map((tema) => [tema.id, tema.titulo]),
     "o índice precisa ter os mesmos temas, na mesma ordem, de PLANTAO"
   );
-  assert.deepEqual(GRUPOS_PLANTAO.map((grupo) => grupo.temas.length), [9, 8, 5]);
+  assert.deepEqual(GRUPOS_PLANTAO.map((grupo) => grupo.temas.length), [9, 12, 5]);
   for (const tema of TEMAS_PLANTAO) {
     for (const termo of tema.termos) assert.match(termo, /^[a-z0-9 ]+$/, `${tema.id}: termo sem acento e minúsculo (${termo})`);
   }
@@ -198,6 +202,10 @@ test("plantão de porta: índice leve, busca por queixa e páginas offline", asy
     ["suspeita de dengue", "dor-no-corpo-febre-aguda"],
     ["Crise convulsiva", "convulsao-estado-de-mal"],
     ["olho vermelho", "conjuntivite-porta"],
+    ["Dor de garganta e febre", "dor-de-garganta"],
+    ["ardência ao urinar", "disuria-itu"],
+    ["corte na perna com prego", "ferimento-e-tetano"],
+    ["mordida de cachorro na mão", "mordedura-e-raiva"],
   ];
   for (const [texto, id] of casos) assert.equal(temaPlantaoPorTexto(texto)?.id, id, texto);
   assert.equal(temaPlantaoPorTexto("vertigem"), null);

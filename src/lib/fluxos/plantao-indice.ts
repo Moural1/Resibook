@@ -38,6 +38,10 @@ export const GRUPOS_PLANTAO: GrupoPlantao[] = [
       { id: "conjuntivite-porta", titulo: "Conjuntivite e olho vermelho", termos: ["conjuntivite", "olho vermelho"] },
       { id: "febre-adulto", titulo: "Febre no adulto", termos: ["febre"] },
       { id: "lesao-de-pele", titulo: "Lesão de pele", termos: ["lesao de pele", "celulite", "erisipela", "urticaria", "coceira", "abscesso", "herpes zoster", "escabiose", "sarna"] },
+      { id: "dor-de-garganta", titulo: "Dor de garganta (faringoamigdalite)", termos: ["dor de garganta", "garganta", "odinofagia", "amigdalite", "faringite", "faringoamigdalite"] },
+      { id: "disuria-itu", titulo: "Disúria e infecção urinária", termos: ["disuria", "infeccao urinaria", "itu", "cistite", "pielonefrite", "ardencia ao urinar", "dor ao urinar"] },
+      { id: "ferimento-e-tetano", titulo: "Ferimento, sutura e tétano", termos: ["ferimento", "corte", "laceracao", "sutura", "tetano", "antitetanica", "prego"] },
+      { id: "mordedura-e-raiva", titulo: "Mordedura e profilaxia da raiva", termos: ["mordedura", "mordida", "raiva", "antirrabica", "morcego", "arranhadura", "mordida de cachorro"] },
     ],
   },
   {

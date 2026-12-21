@@ -5,7 +5,7 @@ import ComplaintBoard from "@/components/complaint-board";
 import CentralCaso from "@/components/shift/central-caso";
 import { FavoritosFluxos } from "@/components/fluxos/favoritos";
 import OfflinePlantao from "@/components/fluxos/offline-plantao";
-import { AREA_PLANTAO, GRUPOS_PLANTAO, hrefTemaPlantao } from "@/lib/fluxos/plantao-indice";
+import { AREA_PLANTAO, GRUPOS_PLANTAO, TEMAS_PLANTAO, hrefTemaPlantao } from "@/lib/fluxos/plantao-indice";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -164,7 +164,7 @@ export default function PlantaoPage() {
             <h2 id="plantao-de-porta" className="mt-1 text-lg font-semibold tracking-tight text-slate-950">
               Plantão de porta
             </h2>
-            <p className="mt-0.5 text-sm text-slate-500">Os 22 temas do pronto atendimento, com prescrição e registro prontos para copiar.</p>
+            <p className="mt-0.5 text-sm text-slate-500">Os {TEMAS_PLANTAO.length} temas do pronto atendimento, com prescrição e registro prontos para copiar.</p>
             <div className="mt-1.5">
               <OfflinePlantao />
             </div>

@@ -717,7 +717,157 @@ ORIENTAÇÕES
       registro: `Placa eritematosa, quente e dolorosa em 1/3 inferior de perna E há 2 dias, bordas mal definidas, cerca de 12 x 8 cm (borda marcada com caneta às 15h30). Descamação e fissura interdigital no 4º espaço do pé E.
 T 37,8 °C, FC 88 bpm, PA 134/82 mmHg. Sem bolhas, necrose, crepitação ou flutuação. Dor proporcional ao exame. Glicemia 210 mg/dL.
 HD: celulite de membro inferior com porta de entrada (tinea pedis).
-Conduta: cefalexina 7 dias, antifúngico tópico, elevação do membro; reavaliação em 48 a 72 h; orientados sinais de alarme.`,
+Conduta: cefalexina 5 dias (até 7 se melhora incompleta no retorno), antifúngico tópico, elevação do membro; reavaliação em 48 a 72 h; orientados sinais de alarme.`,
+    },
+  },
+
+  "dor-de-garganta": {
+    passoAPasso: [
+      { etapa: "Alarme primeiro", texto: "Trismo, voz abafada, desvio da úvula, sialorreia, estridor ou dispneia: abscesso ou epiglotite. Via aérea antes de tudo." },
+      { etapa: "História", texto: "Tempo de sintomas, febre, tosse, coriza, rouquidão, contato com doente, episódios prévios, alergia a penicilina." },
+      { etapa: "Exame", texto: "Orofaringe (exsudato, edema, simetria das amígdalas, úvula), linfonodos cervicais anteriores, baço (mononucleose), pele (escarlatina)." },
+      { etapa: "Centor/McIsaac", texto: "Somar os critérios e ajustar pela idade. 0 a 1: viral. 2 a 3: teste rápido se houver. 4 ou mais: tratar ou testar." },
+      { etapa: "Tratar", texto: "Analgésico para todos. Antibiótico só na suspeita de estreptococo: amoxicilina 10 dias ou penicilina benzatina dose única." },
+      { etapa: "Orientar", texto: "Melhora esperada em 48 a 72 h com antibiótico; completar os 10 dias. Retorno se dificuldade para abrir a boca, engolir saliva ou respirar." },
+    ],
+    caso: {
+      titulo: "Faringoamigdalite estreptocócica provável",
+      historia: "Mulher, 24 anos. Dor de garganta intensa há 2 dias, febre de 38,6 °C, sem tosse e sem coriza. Amígdalas com exsudato, linfonodos cervicais anteriores dolorosos. Sem trismo, úvula centrada, voz normal. Nega alergias.",
+      raciocinio: [
+        "McIsaac 4 (febre, sem tosse, exsudato, adenomegalia dolorosa; idade 24 anos não soma): alta probabilidade de estreptococo.",
+        "Sem teste rápido disponível: tratar empiricamente.",
+        "Sem sinais de abscesso: tratamento oral, amoxicilina por 10 dias.",
+      ],
+      prescricao: `USO ORAL
+
+1) Amoxicilina 500 mg — 20 cápsulas
+Tomar 1 cápsula de 12/12 horas por 10 dias, mesmo que melhore antes.
+
+2) Dipirona 500 mg — 20 comprimidos
+Tomar 1 a 2 comprimidos de 6/6 horas se dor ou febre.
+
+ORIENTAÇÕES
+-Beber bastante líquido; alimentos frios e pastosos aliviam a dor.
+-Retornar se dificuldade para abrir a boca, para engolir a saliva ou para respirar, voz abafada ou febre após 72 horas de antibiótico.`,
+      registro: `Odinofagia há 2 dias, febre aferida 38,6 °C. Nega tosse e coriza. Nega alergias.
+Orofaringe: amígdalas hiperemiadas com exsudato bilateral, simétricas, úvula centrada, sem abaulamento de palato. Linfonodos cervicais anteriores dolorosos. Sem trismo. Sem esplenomegalia palpável.
+McIsaac 4.
+HD: faringoamigdalite estreptocócica provável.
+Conduta: amoxicilina 10 dias, analgesia; orientados sinais de abscesso e retorno.`,
+    },
+  },
+
+  "disuria-itu": {
+    passoAPasso: [
+      { etapa: "Confirmar a queixa", texto: "Disúria, polaciúria, urgência, dor suprapúbica. Corrimento ou prurido vaginal mudam o raciocínio (vulvovaginite, IST)." },
+      { etapa: "Procurar o rim", texto: "Febre, calafrio, náusea, dor lombar, Giordano: pielonefrite." },
+      { etapa: "Quem é", texto: "Gestante (β-hCG se dúvida), homem, idoso, diabético, imunossuprimido, sondado, ITU de repetição, cálculo: ITU complicada." },
+      { etapa: "Exames", texto: "Cistite simples em mulher: não precisa. Pielonefrite, gestante, homem ou complicada: urina tipo 1 e urocultura; função renal e hemograma se sistêmica." },
+      { etapa: "Tratar", texto: "Cistite: nitrofurantoína ou fosfomicina. Pielonefrite: ciprofloxacino ou ceftriaxona. Gestante: nitrofurantoína ou cefalexina por 7 dias." },
+      { etapa: "Orientar", texto: "Melhora em 48 a 72 h. Retorno se febre, dor lombar, vômitos ou piora. Gestante: urocultura de controle." },
+    ],
+    caso: {
+      titulo: "Cistite não complicada",
+      historia: "Mulher, 29 anos. Ardência para urinar e vontade de urinar toda hora há 2 dias, dor em baixo ventre. Sem febre, sem dor lombar, sem corrimento. Menstruação há 12 dias, usa anticoncepcional. Sem alergias. Giordano negativo.",
+      raciocinio: [
+        "Quadro típico de cistite, sem sinais de pielonefrite e sem corrimento.",
+        "Mulher não gestante, sem comorbidade: cistite não complicada, sem necessidade de urocultura.",
+        "Nitrofurantoína por 5 dias; fenazopiridina só para alívio, por até 2 dias.",
+      ],
+      prescricao: `USO ORAL
+
+1) Nitrofurantoína 100 mg — 20 cápsulas
+Tomar 1 cápsula de 6/6 horas por 5 dias, junto com alimento.
+
+2) Fenazopiridina 200 mg — 6 comprimidos
+Tomar 1 comprimido de 8/8 horas por até 2 dias, se ardência. A urina fica alaranjada.
+
+ORIENTAÇÕES
+-Beber bastante água.
+-Retornar se febre, calafrios, dor nas costas, vômitos ou se não melhorar em 72 horas.`,
+      registro: `Disúria, polaciúria e dor suprapúbica há 2 dias. Nega febre, dor lombar e corrimento. DUM há 12 dias, em uso de anticoncepcional oral. Nega alergias.
+BEG, afebril. Abdome: dor leve à palpação suprapúbica. Giordano negativo bilateral.
+HD: cistite aguda não complicada.
+Conduta: nitrofurantoína 5 dias, fenazopiridina sintomática; orientados sinais de pielonefrite e retorno.`,
+    },
+  },
+
+  "ferimento-e-tetano": {
+    passoAPasso: [
+      { etapa: "Controlar o sangramento", texto: "Compressão direta. Sangramento pulsátil ou que não para: lesão arterial." },
+      { etapa: "Explorar", texto: "Profundidade, corpo estranho, tendão (testar flexão e extensão contra resistência), nervo (sensibilidade distal), articulação. RX se vidro ou metal." },
+      { etapa: "Limpar", texto: "Irrigação abundante com SF 0,9%, remover sujeira e corpo estranho, desbridar tecido desvitalizado." },
+      { etapa: "Tétano", texto: "Classificar o ferimento (risco mínimo ou alto) e cruzar com a história vacinal: vacina, soro ou nada." },
+      { etapa: "Fechar", texto: "Ferida limpa: anestesia local e sutura. Contaminada: fechar só se ficar limpa. Mordedura: em geral não suturar." },
+      { etapa: "Orientar", texto: "Curativo, sinais de infecção, data para retirar os pontos, aprazar as próximas doses da vacina." },
+    ],
+    caso: {
+      titulo: "Laceração suja e reforço antitetânico",
+      historia: "Homem, 45 anos, pedreiro. Corte de 4 cm na face anterior da perna direita com ferro de obra, sujo de terra, há 2 horas. Última dose de vacina antitetânica há 12 anos (tem 3 doses no cartão). Sem comorbidades, sem alergias. Sem déficit de sensibilidade ou de movimento.",
+      raciocinio: [
+        "Ferimento sujo de terra: alto risco para tétano.",
+        "3 doses, última há ≥ 10 anos, sem imunodepressão: 1 reforço de dT; soro não indicado.",
+        "Após limpeza exaustiva a ferida ficou limpa e sem tecido desvitalizado: sutura primária.",
+      ],
+      prescricao: `USO ORAL
+
+1) Dipirona 500 mg — 20 comprimidos
+Tomar 1 a 2 comprimidos de 6/6 horas se dor.
+
+USO TÓPICO
+
+2) Soro fisiológico 0,9% — 1 frasco
+Limpar o local 1 vez ao dia, secar e cobrir com curativo limpo.
+
+ORIENTAÇÕES
+-Manter o curativo limpo e seco nas primeiras 24 horas.
+-Retirar os pontos em 10 a 14 dias na unidade de saúde.
+-Retornar se vermelhidão que aumenta, pus, febre, dor que piora ou abertura dos pontos.
+-Vacina antitetânica (dT) aplicada hoje.`,
+      registro: `Laceração de 4 cm em face anterior de perna D por ferro de obra contaminado com terra, há 2 h.
+Vacinação antitetânica: 3 doses, última há 12 anos (cartão).
+Exame: ferida linear, bordas regulares, sem exposição óssea ou tendínea, sem corpo estranho após exploração. Pulsos, sensibilidade e motricidade distais preservados.
+Procedimento: antissepsia, anestesia local com lidocaína 2% sem vasoconstritor (5 mL), irrigação com 500 mL de SF 0,9%, desbridamento de bordas, sutura com 5 pontos simples de náilon 4-0. Curativo.
+Profilaxia do tétano: ferimento de alto risco, 3 doses com última há ≥ 10 anos: 1 dose de dT. SAT não indicado.
+Conduta: analgesia, curativo diário, retirada dos pontos em 10 a 14 dias; orientados sinais de infecção.`,
+    },
+  },
+
+  "mordedura-e-raiva": {
+    passoAPasso: [
+      { etapa: "Lavar já", texto: "Água corrente e sabão por pelo menos 15 minutos; depois antisséptico (PVPI ou clorexidina) uma vez." },
+      { etapa: "O animal", texto: "Espécie, se é conhecido, se está sadio, se pode ser observado por 10 dias, se foi provocado, contato com morcego." },
+      { etapa: "O acidente", texto: "Leve ou grave pelo local (mão, face, cabeça, pés), profundidade, extensão e tipo (mordedura, arranhadura, lambedura de mucosa)." },
+      { etapa: "Profilaxia da raiva", texto: "Cruzar animal e gravidade: observar, vacina (0, 3, 7, 14) ou soro + vacina. Infiltrar o soro na lesão." },
+      { etapa: "Tétano e antibiótico", texto: "Mordedura é ferimento de alto risco para tétano. Antibiótico profilático em mordedura de mão, face, profunda, de gato ou em imunossuprimido." },
+      { etapa: "Notificar e orientar", texto: "Ficha de atendimento antirrábico (SINAN), termo de observação do animal, retorno nas datas da vacina e se o animal adoecer, morrer ou sumir." },
+    ],
+    caso: {
+      titulo: "Mordedura de cão observável na mão",
+      historia: "Mulher, 40 anos. Mordida pelo cão do vizinho na mão direita há 1 hora, ao separar uma briga. O cão é conhecido, vacinado, está sadio e ficará com o dono. Duas perfurações no dorso da mão, sem lesão de tendão. Última dose antitetânica há 7 anos (esquema completo). Sem alergias.",
+      raciocinio: [
+        "Mão é local de acidente grave, mas o cão está sadio e pode ser observado: observar 10 dias, sem vacina por ora.",
+        "Mordedura é ferimento de alto risco para tétano; última dose entre 5 e 10 anos: 1 reforço de dT, sem soro.",
+        "Mordedura de mão: não suturar e fazer antibiótico profilático (amoxicilina com clavulanato).",
+      ],
+      prescricao: `USO ORAL
+
+1) Amoxicilina + clavulanato 875/125 mg — 10 comprimidos
+Tomar 1 comprimido de 12/12 horas por 5 dias, junto com alimento.
+
+2) Dipirona 500 mg — 20 comprimidos
+Tomar 1 a 2 comprimidos de 6/6 horas se dor.
+
+ORIENTAÇÕES
+-Lavar a ferida com água e sabão 1 vez ao dia e manter coberta.
+-O cão deve ser observado por 10 dias. Se ficar doente, mudar de comportamento, morrer ou sumir, voltar imediatamente para iniciar a vacina antirrábica.
+-Retornar se vermelhidão que aumenta, pus, febre, inchaço da mão ou dificuldade para mexer os dedos.
+-Vacina antitetânica (dT) aplicada hoje.`,
+      registro: `Mordedura por cão conhecido (do vizinho) em dorso de mão D há 1 h, ao separar briga. Animal sadio, vacinado, passível de observação domiciliar.
+Exame: 2 lesões puntiformes em dorso de mão D, sem sangramento ativo, sem lesão tendínea (extensão e flexão dos dedos preservadas contra resistência), sensibilidade preservada.
+Classificação: acidente grave (mão), animal observável.
+Conduta: lavagem com água e sabão por 15 min e PVPI; ferida não suturada. Profilaxia antirrábica: observação do cão por 10 dias, sem vacina neste momento (termo de observação assinado). Tétano: última dose há 7 anos, ferimento de alto risco: 1 dose de dT. Antibiótico profilático: amoxicilina + clavulanato 5 dias.
+Notificado no SINAN (ficha de atendimento antirrábico humano).`,
     },
   },
 

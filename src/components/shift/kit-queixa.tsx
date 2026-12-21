@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpenCheck, Calculator, CheckCircle2, ClipboardList, Search, Tags, Workflow } from "lucide-react";
 import { hrefCalculadora, hrefFluxo, type QueixaShift, type ValoresCaso } from "@/lib/shift/queixas";
-import { AREA_PLANTAO, hrefTemaPlantao, temaPlantaoPorTexto } from "@/lib/fluxos/plantao-indice";
+import { AREA_PLANTAO, TEMAS_PLANTAO, hrefTemaPlantao, temaPlantaoPorTexto } from "@/lib/fluxos/plantao-indice";
 
 function busca(path: string, termo: string, param = "q") {
   return `${path}?${param}=${encodeURIComponent(termo)}`;
@@ -112,7 +112,7 @@ export default function KitQueixa({
               {temaLivre ? (
                 <Item href={hrefTemaPlantao(temaLivre.id)} titulo={temaLivre.titulo} detalhe="Plantão de porta: passo a passo e caso resolvido" />
               ) : null}
-              <Item href="/fluxos/plantao" titulo="Plantão de porta" detalhe="Os 22 temas do pronto atendimento" />
+              <Item href="/fluxos/plantao" titulo="Plantão de porta" detalhe={`Os ${TEMAS_PLANTAO.length} temas do pronto atendimento`} />
               <Item href="/fluxos" titulo="Fluxogramas" detalhe="Algoritmos por tema e Dossiê ENAMED" />
             </Grupo>
           )}
